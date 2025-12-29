@@ -1,10 +1,7 @@
 package elhamri.youssef.orderservice.query.entities;
 
 import elhamri.youssef.orderservice.enums.OrderStatus;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.Date;
@@ -22,6 +19,7 @@ public class Order {
     private Date createdAt;
     private Date deliveredAt;
     private String deliveryAddress;
+    @Enumerated(EnumType.STRING)
     private OrderStatus status;
     @ManyToOne
     private Customer customer;
