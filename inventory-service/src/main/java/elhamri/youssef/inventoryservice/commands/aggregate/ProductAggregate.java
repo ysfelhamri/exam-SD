@@ -54,4 +54,11 @@ public class ProductAggregate {
                 command.getState()
         ));
     }
+
+    @EventSourcingHandler
+    public void on(ProductStateUpdatedEvent event){
+
+        this.productId = event.getProductId();
+        this.state = event.getState();
+    }
 }
