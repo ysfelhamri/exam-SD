@@ -5,9 +5,11 @@ import elhamri.youssef.inventoryservice.query.queries.GetAllProductsQuery;
 import elhamri.youssef.inventoryservice.query.repositories.ProductRepository;
 import org.axonframework.queryhandling.QueryHandler;
 import org.axonframework.queryhandling.QueryUpdateEmitter;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+@Component
 public class ProductQueryHandler {
     private ProductRepository productRepository;
     private QueryUpdateEmitter queryUpdateEmitter;
