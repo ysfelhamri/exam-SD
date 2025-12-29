@@ -3,6 +3,7 @@ package elhamri.youssef.inventoryservice.query.controllers;
 
 import elhamri.youssef.inventoryservice.query.entities.Product;
 import elhamri.youssef.inventoryservice.query.queries.GetAllProductsQuery;
+import elhamri.youssef.inventoryservice.query.queries.GetProductQuery;
 import org.axonframework.messaging.responsetypes.ResponseTypes;
 import org.axonframework.queryhandling.QueryGateway;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,6 +31,6 @@ public class ProductQueryController {
 
     @GetMapping("/{accountId}")
     public CompletableFuture<Product> getAccountStatement(@PathVariable String productId){
-        return queryGateway.query(new GetAccountStatementQuery(accountId), ResponseTypes.instanceOf(AccountStatementResponseDTO.class));
+        return queryGateway.query(new GetProductQuery(productId), ResponseTypes.instanceOf(Product.class));
     }
 }
