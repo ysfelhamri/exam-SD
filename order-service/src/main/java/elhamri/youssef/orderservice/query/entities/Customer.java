@@ -18,6 +18,4 @@ public class Customer {
     @Id
     private String id;
     private String name;
-    @OneToMany
-    private List<Order> orders;
 }

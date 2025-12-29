@@ -23,6 +23,4 @@ public class Order {
     private OrderStatus status;
     @ManyToOne
     private Customer customer;
-    @OneToMany
-    private List<OrderLine> orderLines;
 }
