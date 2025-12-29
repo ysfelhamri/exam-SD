@@ -1,12 +1,11 @@
 package elhamri.youssef.inventoryservice.commands.controllers;
 
 import elhamri.youssef.inventoryservice.commands.command.AddProductCommand;
+import elhamri.youssef.inventoryservice.commands.command.UpdateProductStateCommand;
 import elhamri.youssef.inventoryservice.dtos.AddNewProductRequestDTO;
+import elhamri.youssef.inventoryservice.dtos.UpdateProductStateRequestDTO;
 import org.axonframework.commandhandling.gateway.CommandGateway;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -27,6 +26,15 @@ public class ProductCommandController {
                 request.name(),
                 request.price(),
                 request.quantity()
+        ));
+        return response;
+    }
+
+    @PutMapping("/updateState")
+    public CompletableFuture<String> updateStatus(@RequestBody UpdateProductStateRequestDTO request){
+        CompletableFuture<String> response =  commandGateway.send(new UpdateProductStateCommand(
+                request.productId(),
+                request.state()
         ));
         return response;
     }
