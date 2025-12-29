@@ -1,5 +1,6 @@
 package elhamri.youssef.inventoryservice.events;
 
+import elhamri.youssef.inventoryservice.enums.ProductState;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -10,4 +11,5 @@ public class ProductCreatedEvent {
     private String name;
     private Double price;
     private int quantity;
+    private ProductState state;
 }
