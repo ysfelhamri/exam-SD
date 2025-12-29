@@ -1,9 +1,16 @@
 package elhamri.youssef.inventoryservice.query.controllers;
 
 
+import elhamri.youssef.inventoryservice.query.entities.Product;
+import elhamri.youssef.inventoryservice.query.queries.GetAllProductsQuery;
+import org.axonframework.messaging.responsetypes.ResponseTypes;
 import org.axonframework.queryhandling.QueryGateway;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequestMapping("/query/aproducts")
@@ -14,5 +21,9 @@ public class ProductQueryController {
         this.queryGateway = queryGateway;
     }
 
-
+    @GetMapping("/all")
+    public CompletableFuture<List<Product>> getAllAccounts(){
+        CompletableFuture<List<Product>> response = queryGateway.query(new GetAllProductsQuery(), ResponseTypes.multipleInstancesOf(Product.class));
+        return response;
+    }
 }
