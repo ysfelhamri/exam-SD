@@ -1,9 +1,12 @@
 package elhamri.youssef.inventoryservice.commands.aggregate;
 
 import elhamri.youssef.inventoryservice.commands.command.AddProductCommand;
+import elhamri.youssef.inventoryservice.commands.command.UpdateProductStateCommand;
 import elhamri.youssef.inventoryservice.enums.ProductState;
 import elhamri.youssef.inventoryservice.events.ProductCreatedEvent;
+import elhamri.youssef.inventoryservice.events.ProductStateUpdatedEvent;
 import lombok.extern.slf4j.Slf4j;
+import org.axonframework.commandhandling.CommandHandler;
 import org.axonframework.eventsourcing.EventSourcingHandler;
 import org.axonframework.modelling.command.AggregateIdentifier;
 import org.axonframework.modelling.command.AggregateLifecycle;
@@ -41,5 +44,14 @@ public class ProductAggregate {
         this.price = event.getPrice();
         this.quantity = event.getQuantity();
         this.state = event.getState();
+    }
+
+    @CommandHandler
+    public void handle(UpdateProductStateCommand command) {
+        if(command.getState()== state) throw new RuntimeException("Product "+command.getId()+" is already "+command.getState());
+        AggregateLifecycle.apply(new ProductStateUpdatedEvent(
+                command.getId(),
+                command.getState()
+        ));
     }
 }
