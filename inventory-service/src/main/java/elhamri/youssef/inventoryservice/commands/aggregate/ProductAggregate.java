@@ -4,6 +4,7 @@ import elhamri.youssef.inventoryservice.commands.command.AddProductCommand;
 import elhamri.youssef.inventoryservice.enums.ProductState;
 import elhamri.youssef.inventoryservice.events.ProductCreatedEvent;
 import lombok.extern.slf4j.Slf4j;
+import org.axonframework.eventsourcing.EventSourcingHandler;
 import org.axonframework.modelling.command.AggregateIdentifier;
 import org.axonframework.modelling.command.AggregateLifecycle;
 import org.axonframework.spring.stereotype.Aggregate;
@@ -31,5 +32,14 @@ public class ProductAggregate {
                 ProductState.Disponible
 
         ));
+    }
+
+    @EventSourcingHandler
+    public void on(ProductCreatedEvent event){
+        this.productId = event.getProductId();
+        this.name = event.getName();
+        this.price = event.getPrice();
+        this.quantity = event.getQuantity();
+        this.state = event.getState();
     }
 }
